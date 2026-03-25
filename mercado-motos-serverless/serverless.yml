@@ -1,0 +1,76 @@
+service: mercado-motos-serverless
+
+frameworkVersion: '3'
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  stage: dev
+  region: us-east-1
+  environment:
+    DYNAMODB_TABLE: PartesMoto
+    DYNAMODB_ENDPOINT: http://localhost:8000
+    IS_OFFLINE: true
+
+plugins:
+  - serverless-offline
+  - serverless-dynamodb
+
+custom:
+  dynamodb:
+    stages:
+      - dev
+    start:
+      port: 8000
+      inMemory: true
+      migrate: true
+      seed: true
+    seed:
+      domain:
+        sources:
+          - table: PartesMoto
+            sources: [./seed-data.json]
+
+functions:
+  crearParte:
+    handler: src/handlers/crearParte.handler
+    events:
+      - http:
+          path: partes
+          method: post
+          cors: true
+
+  listarPartes:
+    handler: src/handlers/listarPartes.handler
+    events:
+      - http:
+          path: partes
+          method: get
+          cors: true
+
+resources:
+  Resources:
+    PartesMotoDB:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: PartesMoto
+        AttributeDefinitions:
+          - AttributeName: id
+            AttributeType: S
+          - AttributeName: tipo
+            AttributeType: S
+          - AttributeName: createdAt
+            AttributeType: S
+        KeySchema:
+          - AttributeName: id
+            KeyType: HASH
+        GlobalSecondaryIndexes:
+          - IndexName: TipoIndex
+            KeySchema:
+              - AttributeName: tipo
+                KeyType: HASH
+              - AttributeName: createdAt
+                KeyType: RANGE
+            Projection:
+              ProjectionType: ALL
+        BillingMode: PAY_PER_REQUEST

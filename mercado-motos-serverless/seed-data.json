@@ -1,0 +1,8 @@
+[
+  { "id": "1", "nombre": "Filtro de aceite K&N", "tipo": "motor", "precio": 15000, "createdAt": "2026-01-15T10:00:00Z" },
+  { "id": "2", "nombre": "Pastillas de freno Brembo", "tipo": "frenos", "precio": 22000, "createdAt": "2026-01-16T11:00:00Z" },
+  { "id": "3", "nombre": "Bobina de encendido", "tipo": "eléctrico", "precio": 8500, "createdAt": "2026-01-17T12:00:00Z" },
+  { "id": "4", "nombre": "Amortiguador trasero YSS", "tipo": "suspensión", "precio": 45000, "createdAt": "2026-01-18T09:30:00Z" },
+  { "id": "5", "nombre": "Cadena de transmisión DID", "tipo": "transmisión", "precio": 18000, "createdAt": "2026-01-19T14:00:00Z" },
+  { "id": "6", "nombre": "Pistón 150cc Wiseco", "tipo": "motor", "precio": 32000, "createdAt": "2026-01-20T08:45:00Z" }
+]

@@ -1,0 +1,20 @@
+{
+  "name": "mercado-motos-serverless",
+  "version": "1.0.0",
+  "description": "API serverless para mercado de intercambio de partes de motos",
+  "scripts": {
+    "dev": "serverless offline start",
+    "seed": "node scripts/seed.js",
+    "create-table": "node scripts/create-table.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.0.0",
+    "@aws-sdk/lib-dynamodb": "^3.0.0",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "serverless": "^3.0.0",
+    "serverless-offline": "^13.0.0",
+    "serverless-dynamodb": "^0.2.0"
+  }
+}
